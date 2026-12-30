@@ -1,0 +1,679 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                      RadiantGens — gui.yml                    ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Títulos, botones y textos de todos los menús (MiniMessage). Cada botón: material, name, lore, glow.
+
+filler: BLACK_STAINED_GLASS_PANE
+inner-filler: GRAY_STAINED_GLASS_PANE
+click-sound: "ui.button.click:0.5:1.4"
+click-cooldown-ms: 200
+
+titles:
+  main: "<gradient:#FFD45E:#FFB020><b>Radiant</b></gradient><gradient:#2ECC71:#1ABC9C><b>Gens</b></gradient>"
+  shop: "<#FFB020><b>Tienda de Generadores"
+  upgrade: "<#2ECC71><b>Mejora Rápida"
+  my-gens: "<#FFD45E><b>Generadores de %player%"
+  sellwands: "<#FFB020><b>Tienda de Sellwands"
+  settings: "<#A8A29E><b>Ajustes Personales"
+  hoe: "<gradient:#FFD45E:#2ECC71><b>Harvester Hoe"
+  token-shop: "<#1ABC9C><b>Tienda de Tokens <#6B6457>(%tokens%)"
+  top: "<#FFD45E><b>Top Generadores"
+  admin: "<#FF5A5F><b>RadiantGens · Admin"
+  admin-catalog: "<#FF5A5F><b>Entrega rápida <#6B6457>→ <#FFD45E>%player%"
+  admin-players: "<#FF5A5F><b>Gestión de Jugadores"
+  admin-player: "<#FF5A5F><b>Admin · %player%"
+  admin-events: "<#FF5A5F><b>Control de Eventos"
+  admin-gens: "<#FF5A5F><b>Generadores · <#FFD45E>%owner%"
+  player-picker: "<#FF5A5F><b>Elegir jugador"
+  generator: "%tier% <#6B6457>· tier %number%"
+  confirm: "<#FFB020><b>¿Confirmar?"
+
+states:
+  active: "<#2ECC71>● Activo"
+  corrupted: "<#FF5A5F>● Corrupto"
+  missing: "<#A8A29E>● Tier inexistente"
+
+summary:
+  name: "<#FFD45E><b>%player%</b>"
+  no-event: "Ninguno"
+  lore:
+    - ""
+    - "<#A8A29E>Generadores: <#F2EBDD>%used%<#6B6457>/%max% <#FF5A5F>(%corrupted% corruptos)"
+    - "<#A8A29E>Multiplicador: <#2ECC71>x%multiplier%"
+    - "<#A8A29E>Evento: <#F2EBDD>%event% <#6B6457>%event_time%"
+    - "<#A8A29E>Balance: <#FFD45E>%balance%"
+    - "<#A8A29E>Tokens: <#1ABC9C>%tokens%"
+    - "<#A8A29E>Top: <#FFB020>%top%"
+
+buttons:
+  shop:
+    material: EMERALD
+    name: "<#FFB020><b>Tienda de Generadores"
+    lore:
+      - "<#A8A29E>Compra generadores de los 28 tiers."
+  upgrade:
+    material: ANVIL
+    name: "<#2ECC71><b>Mejora Rápida"
+    lore:
+      - "<#A8A29E>Mejora tus generadores por tier."
+  my-gens:
+    material: HOPPER
+    name: "<#FFD45E><b>Mis Generadores"
+    lore:
+      - "<#A8A29E>Estado, drops, recogida y reparación."
+      - "<#6B6457>Colocados: <#F2EBDD>%amount%"
+  sellwand-shop:
+    material: BLAZE_ROD
+    name: "<#FFB020><b>Tienda de Sellwands"
+    lore:
+      - "<#A8A29E>Vende cofres enteros de un clic."
+  token-shop:
+    material: SUNFLOWER
+    name: "<#1ABC9C><b>Tienda de Tokens"
+    lore:
+      - "<#A8A29E>Canjea tokens por slots, sellwands..."
+      - "<#6B6457>Tienes: <#1ABC9C>%tokens%"
+  hoe:
+    material: NETHERITE_HOE
+    name: "<gradient:#FFD45E:#2ECC71><b>Menú de Azada"
+    lore:
+      - "<#A8A29E>Mejora la Harvester Hoe que sostienes."
+  settings:
+    material: COMPARATOR
+    name: "<#A8A29E><b>Ajustes Personales"
+    lore:
+      - "<#A8A29E>Auto-sell, avisos, sonidos..."
+  collect-all:
+    material: CHEST_MINECART
+    name: "<#2ECC71><b>Recoger Todo"
+    lore:
+      - "<#A8A29E>Recoge los drops guardados de todos tus gens."
+  repair-all:
+    material: SMITHING_TABLE
+    name: "<#FF5A5F><b>Reparar Todo"
+    lore:
+      - "<#A8A29E>Repara todos tus generadores corruptos."
+  top:
+    material: GOLDEN_HELMET
+    name: "<#FFD45E><b>Top Generadores"
+    lore:
+      - "<#A8A29E>Los jugadores con más poder de generación."
+  top-self:
+    material: NAME_TAG
+    name: "<#FFD45E>Tu posición: <#F2EBDD>%position%"
+    lore:
+      - "<#A8A29E>Jugadores en el ranking: <#F2EBDD>%players%"
+      - "<#2ECC71>Clic <#A8A29E>ir a tu página"
+  admin:
+    material: COMMAND_BLOCK
+    name: "<#FF5A5F><b>Administración"
+    lore:
+      - "<#A8A29E>Catálogo, jugadores, eventos y reload."
+  close:
+    material: BARRIER
+    name: "<#FF5A5F>Cerrar"
+  back:
+    material: ARROW
+    name: "<#A8A29E>« Volver"
+  previous:
+    material: SPECTRAL_ARROW
+    name: "<#FFD45E>« Página anterior"
+    lore:
+      - "<#6B6457>Página %page%/%pages%"
+  next:
+    material: SPECTRAL_ARROW
+    name: "<#FFD45E>Página siguiente »"
+    lore:
+      - "<#6B6457>Página %page%/%pages%"
+  empty:
+    material: STRUCTURE_VOID
+    name: "<#A8A29E>Nada por aquí"
+  hoe-missing:
+    material: BARRIER
+    name: "<#FF5A5F>Sostén tu Harvester Hoe"
+    lore:
+      - "<#A8A29E>Tenla en la mano principal y vuelve a abrir."
+  tokens-balance:
+    material: SUNFLOWER
+    name: "<#1ABC9C>Tokens: <#F2EBDD>%tokens%"
+    lore:
+      - "<#A8A29E>Consíguelos cosechando con tu azada."
+  prestige:
+    material: NETHER_STAR
+    name: "<gradient:#FFD45E:#2ECC71><b>Hacer Prestigio</b></gradient> <#6B6457>(%prestige%/%max_prestige%)"
+    glow: true
+    lore:
+      - "<#A8A29E>Reinicia el nivel a 1 y gana bonus"
+      - "<#A8A29E>permanentes de tokens y XP."
+      - "<#6B6457>Coste: <#1ABC9C>%cost% tokens"
+      - ""
+      - "<#2ECC71>Clic para hacer prestigio"
+  prestige-locked:
+    material: GRAY_DYE
+    name: "<#A8A29E><b>Prestigio %prestige%<#6B6457>/%max_prestige%"
+    lore:
+      - "<#A8A29E>Requiere nivel <#FFD45E>%level%</#FFD45E>."
+  event-status:
+    material: CLOCK
+    name: "<#FFD45E>Evento activo: %event%"
+    lore:
+      - "<#A8A29E>Restante: <#F2EBDD>%time%"
+      - "<#A8A29E>Multiplicador: <#F2EBDD>x%multiplier%"
+  event-status-none:
+    material: CLOCK
+    name: "<#A8A29E>Sin evento activo"
+    lore:
+      - "<#A8A29E>Elige uno abajo para iniciarlo."
+  event-stop:
+    material: RED_CONCRETE
+    name: "<#FF5A5F><b>Detener evento"
+    lore:
+      - "<#A8A29E>Termina el evento en curso."
+  admin-info:
+    material: KNOWLEDGE_BOOK
+    name: "<#FF5A5F><b>RadiantGens %version%"
+    lore:
+      - "<#A8A29E>Almacenamiento: <#F2EBDD>%storage%"
+      - "<#A8A29E>Generadores: <#F2EBDD>%gens% <#6B6457>(%active% activos)"
+      - "<#A8A29E>Tiers: <#F2EBDD>%tiers%"
+      - "<#A8A29E>Vault %vault% · WorldGuard %worldguard% · RadiantClaims %claims% · PAPI %papi%"
+  admin-catalog:
+    material: ENDER_CHEST
+    name: "<#FFB020><b>Entrega rápida"
+    lore:
+      - "<#A8A29E>Cualquier tier, la Harvester Hoe y las"
+      - "<#A8A29E>sellwands de blaze, para ti u otro jugador."
+  admin-gens:
+    material: SPYGLASS
+    name: "<#FFD45E><b>Explorador de generadores"
+    lore:
+      - "<#A8A29E>Todos los generadores del servidor."
+      - "<#6B6457>Total: <#F2EBDD>%amount%"
+  admin-corrupted:
+    material: COAL_BLOCK
+    name: "<#FF5A5F><b>Generadores corruptos"
+    lore:
+      - "<#A8A29E>Lista y reparación en masa."
+      - "<#6B6457>Ahora mismo: <#FF5A5F>%amount%"
+  admin-players:
+    material: PLAYER_HEAD
+    name: "<#FFD45E><b>Gestión de Jugadores"
+    lore:
+      - "<#A8A29E>Conectados y desconectados: slots,"
+      - "<#A8A29E>tokens, multiplicador y generadores."
+  admin-events:
+    material: CLOCK
+    name: "<#2ECC71><b>Control de Eventos"
+    lore:
+      - "<#A8A29E>Inicia o detén eventos dinámicos."
+  admin-reload:
+    material: REPEATER
+    name: "<#FF5A5F><b>Recargar configuración"
+    lore:
+      - "<#A8A29E>config, gens, hoes, worth y gui."
+  admin-view-gens:
+    material: SPYGLASS
+    name: "<#FFD45E><b>Ver generadores <#6B6457>(%amount%)"
+    lore:
+      - "<#A8A29E>Teletransporte, menú de cada gen,"
+      - "<#A8A29E>reparación y borrado."
+  admin-slots:
+    material: CHEST
+    name: "<#FFD45E><b>Slots extra: <#F2EBDD>%extra%"
+    lore:
+      - "<#A8A29E>Izq +1 · Der -1 · Shift ×5"
+  admin-tokens:
+    material: SUNFLOWER
+    name: "<#1ABC9C><b>Tokens: <#F2EBDD>%tokens%"
+    lore:
+      - "<#A8A29E>Izq +100 · Der -100 · Shift ×10"
+  admin-multiplier:
+    material: EMERALD
+    name: "<#2ECC71><b>Multiplicador personal: <#F2EBDD>+%multiplier%"
+    lore:
+      - "<#A8A29E>Izq +0.1 · Der -0.1 · Shift ±0.5"
+  admin-repair:
+    material: SMITHING_TABLE
+    name: "<#2ECC71><b>Reparar corruptos <#6B6457>(%amount%)"
+    lore:
+      - "<#A8A29E>Repara gratis todos sus generadores."
+  admin-clear:
+    material: LAVA_BUCKET
+    name: "<#FF5A5F><b>Eliminar generadores <#6B6457>(%amount%)"
+    lore:
+      - "<#A8A29E>Borra todos sus generadores colocados."
+      - "<#FF5A5F>Pide confirmación."
+  admin-give-hoe:
+    material: NETHERITE_HOE
+    name: "<#FFD45E><b>Entregar Harvester Hoe"
+  admin-give-catalog:
+    material: ENDER_CHEST
+    name: "<#FFB020><b>Entrega rápida a este jugador"
+    lore:
+      - "<#A8A29E>Tiers, azada y sellwands."
+  admin-teleport-player:
+    material: ENDER_PEARL
+    name: "<#1ABC9C><b>Ir hasta el jugador"
+  admin-player-offline:
+    material: GRAY_DYE
+    name: "<#6B6457>Jugador desconectado"
+    lore:
+      - "<#A8A29E>Los cambios se guardan igualmente."
+  admin-loading:
+    material: HOPPER
+    name: "<#A8A29E>Cargando datos..."
+  admin-load-stored:
+    material: BOOKSHELF
+    name: "<#FFD45E><b>Todos los jugadores guardados"
+    lore:
+      - "<#A8A29E>Incluye a los que no tienen generadores."
+  admin-gens-info:
+    material: SPYGLASS
+    name: "<#FFD45E><b>%amount% generadores"
+    lore:
+      - "<#A8A29E>Corruptos: <#FF5A5F>%corrupted%"
+      - "<#A8A29E>Filtro: %filter%"
+      - ""
+      - "<#2ECC71>Izq <#A8A29E>teletransportarse"
+      - "<#2ECC71>Der <#A8A29E>abrir su menú"
+      - "<#2ECC71>Shift + Der <#A8A29E>ir al dueño"
+      - "<#2ECC71>Shift + Izq <#A8A29E>alternar corrupción (pruebas)"
+  admin-repair-listed:
+    material: SMITHING_TABLE
+    name: "<#2ECC71><b>Reparar los listados <#6B6457>(%amount%)"
+    lore:
+      - "<#A8A29E>Repara gratis los corruptos de la lista."
+  admin-event-duration:
+    material: CLOCK
+    name: "<#FFD45E>Duración: <#F2EBDD>%value%"
+    lore:
+      - "<#2ECC71>Izq <#A8A29E>siguiente · <#2ECC71>Der <#A8A29E>anterior"
+      - "<#2ECC71>Shift <#A8A29E>valor por defecto de cada evento"
+  admin-event-multiplier:
+    material: EMERALD
+    name: "<#2ECC71>Multiplicador: <#F2EBDD>%value%"
+    lore:
+      - "<#A8A29E>En Mejora de Generadores es el nº de tiers."
+      - "<#2ECC71>Izq <#A8A29E>siguiente · <#2ECC71>Der <#A8A29E>anterior"
+      - "<#2ECC71>Shift <#A8A29E>valor por defecto de cada evento"
+  # ── confirmación ──
+  confirm:
+    material: LIME_CONCRETE
+    name: "<#2ECC71><b>✔ Confirmar"
+    lore:
+      - "%detail%"
+  cancel:
+    material: RED_CONCRETE
+    name: "<#FF5A5F><b>✘ Cancelar"
+    lore:
+      - "<#A8A29E>Vuelve sin hacer nada."
+  # ── menú principal: paneles informativos ──
+  info-multiplier:
+    material: GOLD_INGOT
+    name: "<#FFD45E><b>Multiplicador de venta: <#F2EBDD>x%total%"
+    lore:
+      - "<#A8A29E>Base: <#F2EBDD>x%base%"
+      - "<#6B6457> • Rango: <#F2EBDD>+%rank%"
+      - "<#6B6457> • Personal: <#F2EBDD>+%personal%"
+      - "<#6B6457> • Prestigio de azada: <#F2EBDD>+%prestige%"
+      - "<#A8A29E>Evento: <#F2EBDD>x%event%"
+      - ""
+      - "<#6B6457>Las sellwands multiplican además el suyo."
+  info-event:
+    material: BEACON
+    name: "<#2ECC71><b>Evento: %event%"
+    glow: true
+    lore:
+      - "%description%"
+      - "<#A8A29E>Termina en <#F2EBDD>%time%"
+      - "<#A8A29E>Multiplicador: <#F2EBDD>x%multiplier%"
+  info-event-none:
+    material: CLOCK
+    name: "<#A8A29E>Sin evento activo"
+    lore:
+      - "<#6B6457>Los eventos aparecen cada cierto tiempo."
+  info-slots:
+    material: CHEST
+    name: "<#FFD45E><b>Slots: <#F2EBDD>%used%<#6B6457>/%max%"
+    lore:
+      - "<#A8A29E>Libres: <#2ECC71>%free%"
+      - "<#A8A29E>Corruptos: <#FF5A5F>%corrupted%"
+      - "<#A8A29E>Drops guardados: <#F2EBDD>%stored%"
+  filter:
+    material: HOPPER
+    name: "<#FFD45E>Filtro: %filter%"
+  # ── menú de un generador ──
+  generator-read-only:
+    material: BOOK
+    name: "<#A8A29E>Solo lectura"
+    lore:
+      - "<#6B6457>Solo el dueño puede gestionar este generador."
+  generator-missing-tier:
+    material: BARRIER
+    name: "<#FF5A5F><b>Tier '%tier%' inexistente"
+    lore:
+      - "<#A8A29E>El tier ya no está en la configuración."
+      - "<#2ECC71>Clic <#A8A29E>retirar el bloque"
+  generator-healthy:
+    material: LIME_DYE
+    name: "<#2ECC71>● Funcionando"
+    lore:
+      - "<#6B6457>Sin corrupción."
+  generator-repair:
+    material: SMITHING_TABLE
+    name: "<#FF5A5F><b>Reparar generador"
+    glow: true
+    lore:
+      - "<#A8A29E>Está corrupto y no produce."
+      - "<#A8A29E>Coste: <#FFD45E>%cost%"
+      - ""
+      - "<#2ECC71>Clic para reparar"
+  generator-upgrade-tier:
+    material: ANVIL
+    name: "<#2ECC71><b>Mejorar tier"
+    lore:
+      - "<#A8A29E>Siguiente: %next%"
+      - "<#A8A29E>Intervalo: <#F2EBDD>%interval%s"
+      - "<#A8A29E>Coste: <#FFD45E>%cost%"
+      - "%reset%"
+      - "<#2ECC71>Clic para mejorar"
+  generator-tier-max:
+    material: NETHER_STAR
+    name: "<#2ECC71><b>Tier máximo"
+    lore:
+      - "<#A8A29E>No hay un tier superior."
+  generator-upgrade-level:
+    material: EXPERIENCE_BOTTLE
+    name: "<#FFD45E><b>Mejorar nivel <#6B6457>(%level% → %next%)"
+    lore:
+      - "<#A8A29E>Nivel máximo: <#F2EBDD>%max%"
+      - "<#A8A29E>Velocidad: <#F2EBDD>+%speed%% <#6B6457>→ <#2ECC71>+%next_speed%%"
+      - "<#A8A29E>Coste: <#FFD45E>%cost%"
+      - ""
+      - "<#2ECC71>Clic para mejorar"
+  generator-level-max:
+    material: EXPERIENCE_BOTTLE
+    name: "<#2ECC71><b>Nivel máximo <#6B6457>(%level%/%max%)"
+    glow: true
+  generator-collect:
+    material: CHEST_MINECART
+    name: "<#2ECC71><b>Recoger almacenados <#6B6457>(%stored%)"
+    lore:
+      - "<#A8A29E>Pasa a tu inventario lo guardado:"
+  generator-mode:
+    material: HOPPER
+    name: "<#1ABC9C><b>Modo de entrega: %mode%"
+    lore:
+      - "<#2ECC71>Clic <#A8A29E>siguiente modo"
+      - ""
+  generator-pickup:
+    material: STRUCTURE_VOID
+    name: "<#FFB020><b>Recoger generador"
+    lore:
+      - "<#A8A29E>Lo devuelve a tu inventario"
+      - "<#A8A29E>conservando su nivel (<#F2EBDD>%level%</#F2EBDD>)."
+      - "<#A8A29E>Los drops guardados se recogen antes."
+
+shop:
+  buy-lore:
+    - ""
+    - "<#A8A29E>Precio: <#FFD45E>%price%"
+    - "<#2ECC71>Izq <#A8A29E>x1 · <#2ECC71>Der <#A8A29E>x16 (%price16%) · <#2ECC71>Shift <#A8A29E>x64 (%price64%)"
+  locked-lore:
+    - ""
+    - "<#FF5A5F>🔒 Bloqueado"
+    - "<#A8A29E>Coloca o mejora un tier anterior para desbloquearlo."
+
+upgrade:
+  lore:
+    - "<#A8A29E>Tienes: <#F2EBDD>%amount%"
+    - "<#A8A29E>Siguiente: %next%"
+    - "<#A8A29E>Coste: <#FFD45E>%cost% <#6B6457>c/u · total %total%"
+    - ""
+    - "<#2ECC71>Clic <#A8A29E>mejorar uno · <#2ECC71>Shift <#A8A29E>mejorar todos"
+  max-lore:
+    - "<#A8A29E>Tienes: <#F2EBDD>%amount%"
+    - "<#2ECC71>Tier máximo alcanzado"
+
+my-gens:
+  corrupted-material: COAL_BLOCK
+  level-suffix: " <#6B6457>[Nv. %level%]"
+  lore:
+    - "<#6B6457>%world% %x%, %y%, %z%"
+    - "%state% <#6B6457>· <#A8A29E>Nivel <#F2EBDD>%level%<#6B6457>/%max_level%"
+    - "<#A8A29E>Cada <#F2EBDD>%interval%s <#6B6457>· <#A8A29E>Entrega: %mode%"
+    - "<#A8A29E>Guardado: <#F2EBDD>%stored%"
+  stored-line: "<#2ECC71>↳ %drop% <#F2EBDD>x%amount%"
+  corrupted-lore:
+    - ""
+    - "<#FF5A5F>Producción detenida. <#A8A29E>Reparar: <#FFD45E>%cost%"
+    - "<#2ECC71>Izq <#A8A29E>abrir su menú"
+  actions:
+    - ""
+    - "<#2ECC71>Izq <#A8A29E>abrir su menú"
+    - "<#2ECC71>Der <#A8A29E>mejorar a %next% <#6B6457>(%cost%)"
+  actions-max:
+    - ""
+    - "<#2ECC71>Izq <#A8A29E>abrir su menú · <#2ECC71>Tier máximo"
+
+# Menú propio de un generador (clic derecho sobre él).
+generator:
+  command-icon: COMMAND_BLOCK
+  enhanced-below: 25          # % de probabilidad bajo el que un drop se muestra como "mejorado"
+  rare-below: 5               # ... y como "raro" (brilla)
+  rarity-normal: "<#A8A29E>Normal"
+  rarity-enhanced: "<#1ABC9C>Mejorado"
+  rarity-rare: "<#FFD45E>✦ Raro"
+  level-resets: "<#6B6457>El nivel interno vuelve a 0."
+  stored-line: "<#2ECC71>↳ %drop% <#F2EBDD>x%amount%"
+  mode-selected: "<#2ECC71>▶ %mode% <#6B6457>%description%"
+  mode-other: "<#6B6457>  %mode% <#6B6457>%description%"
+  header-lore:
+    - "<#A8A29E>Tier: <#F2EBDD>%number%<#6B6457>/%tiers% <#6B6457>· <#A8A29E>Nivel: <#FFD45E>%level%<#6B6457>/%max_level%"
+    - "<#A8A29E>Dueño: <#FFD45E>%owner%"
+    - "<#6B6457>%world% %x%, %y%, %z%"
+    - "<#A8A29E>Estado: %state%"
+    - "<#A8A29E>Entrega: %mode%"
+    - "<#6B6457>Colocado hace %placed%"
+    - ""
+  production-name: "<#2ECC71><b>Producción"
+  production-stopped: "<#FF5A5F><b>Producción detenida"
+  production-lore:
+    - "<#A8A29E>Intervalo base: <#F2EBDD>%base%s"
+    - "<#A8A29E>Intervalo real: <#2ECC71>%interval%s <#6B6457>(nivel +%speed%%)"
+    - "<#A8A29E>Siguiente drop en: <#F2EBDD>%next%s"
+    - "<#A8A29E>Valor estimado: <#FFD45E>%per_hour%<#6B6457>/hora"
+    - "<#A8A29E>Almacén: <#F2EBDD>%stored%<#6B6457>/%capacity%"
+    - ""
+  no-event-lore:
+    - "<#6B6457>Sin evento activo."
+  event-lore:
+    - "<#A8A29E>Evento: %event%"
+    - "<#6B6457>x%multiplier% · termina en %time%"
+  drop-lore:
+    - "<#A8A29E>Rareza: %rarity%"
+    - "<#A8A29E>Probabilidad: <#F2EBDD>%chance%%"
+    - "<#A8A29E>Cantidad: <#F2EBDD>%amount%"
+    - "<#A8A29E>Valor: <#FFD45E>%value% <#6B6457>c/u (≈ %total% por drop)"
+  command-lore:
+    - "<#1ABC9C>Ejecuta %commands% comando(s) de recompensa."
+  drop-stored-lore:
+    - "<#2ECC71>Guardados: <#F2EBDD>%amount%"
+
+# Modos de entrega por generador (generators.delivery.allowed-modes en config.yml).
+modes:
+  auto:
+    name: "<#2ECC71>Automático"
+    description: "contenedor → suelo → almacén"
+  storage:
+    name: "<#FFD45E>Almacén"
+    description: "todo se guarda en el generador"
+  ground:
+    name: "<#FFB020>Suelo"
+    description: "siempre al suelo"
+
+# Filtros de las listas de generadores.
+filters:
+  all: "<#F2EBDD>Todos"
+  active: "<#2ECC71>Activos"
+  corrupted: "<#FF5A5F>Corruptos"
+  stored: "<#FFD45E>Con drops guardados"
+  selected: "<#2ECC71>▶ %filter%"
+  other: "<#6B6457>  %filter%"
+
+# Línea que explica cada confirmación (aparece en el botón "Confirmar").
+confirm-details:
+  pickup: "<#A8A29E>Recoger %tier% <#A8A29E>a tu inventario"
+  repair: "<#A8A29E>Reparar por <#FFD45E>%cost%"
+  upgrade: "<#A8A29E>Mejorar a %next% <#A8A29E>por <#FFD45E>%cost%"
+  level: "<#A8A29E>Subir a nivel <#FFD45E>%level%</#FFD45E> por <#FFD45E>%cost%"
+  upgrade-tier: "<#A8A29E>Mejorar <#F2EBDD>%amount%</#F2EBDD>x %from% <#A8A29E>→ %next% <#A8A29E>(<#FFD45E>%cost%</#FFD45E>)"
+  collect-all: "<#A8A29E>Recoger los drops de todos tus generadores"
+  repair-all: "<#A8A29E>Reparar todos tus generadores corruptos"
+  buy: "<#A8A29E>Comprar <#F2EBDD>%amount%x</#F2EBDD> %item% <#A8A29E>por <#FFD45E>%cost%"
+  tokens: "<#A8A29E>Canjear %item% <#A8A29E>por <#1ABC9C>%cost% tokens"
+  prestige: "<#A8A29E>Prestigio <#FFD45E>%prestige%</#FFD45E>: la azada vuelve a nivel 1"
+  admin-repair: "<#A8A29E>Reparar gratis <#F2EBDD>%amount%</#F2EBDD> generadores"
+  admin-clear: "<#FF5A5F>Borrar <#F2EBDD>%amount%</#F2EBDD> generadores de %player%"
+
+sellwands:
+  buy-lore:
+    - ""
+    - "<#A8A29E>Precio: <#FFD45E>%price%"
+    - "<#2ECC71>Clic para comprar"
+
+settings:
+  state-on: "<#2ECC71>✔ Activado"
+  state-off: "<#FF5A5F>✘ Desactivado"
+  auto-sell:
+    material: GOLD_INGOT
+    name: "<#FFD45E>Auto-Sell de generadores"
+    lore:
+      - "<#A8A29E>Vende los drops al generarse."
+      - "<#6B6457>Requiere radiantgens.autosell"
+  corruption-alerts:
+    material: REDSTONE_TORCH
+    name: "<#FF5A5F>Avisos de corrupción"
+    lore:
+      - "<#A8A29E>Mensaje cuando un gen se corrompe."
+  event-alerts:
+    material: BELL
+    name: "<#FFB020>Avisos de eventos"
+    lore:
+      - "<#A8A29E>Mensajes de inicio y fin de eventos."
+  event-bossbar:
+    material: DRAGON_HEAD
+    name: "<#2ECC71>Barra de eventos"
+    lore:
+      - "<#A8A29E>Boss bar con el evento activo."
+  sounds:
+    material: NOTE_BLOCK
+    name: "<#1ABC9C>Sonidos"
+    lore:
+      - "<#A8A29E>Sonidos de menús y acciones."
+  harvest-actionbar:
+    material: WHEAT
+    name: "<#FFD45E>Resumen de cosecha"
+    lore:
+      - "<#A8A29E>Action bar al cosechar con la azada."
+  sell-summary:
+    material: PAPER
+    name: "<#2ECC71>Resumen de Auto-Sell"
+    lore:
+      - "<#A8A29E>Mensaje periódico con lo ganado."
+
+hoe:
+  stats-name: "<gradient:#FFD45E:#2ECC71><b>Harvester Hoe</b></gradient> <#A8A29E>[Nv. %level%]"
+  stats-lore:
+    - "<#6B6457>Dueño: <#F2EBDD>%owner%"
+    - "<#A8A29E>Nivel: <#FFD45E>%level%<#6B6457>/%max_level%"
+    - "<#A8A29E>Prestigio: <#2ECC71>%prestige%<#6B6457>/%max_prestige%"
+    - "<#A8A29E>Cultivos: <#F2EBDD>%harvested%"
+    - "<#A8A29E>Tokens encontrados: <#1ABC9C>%tokens%"
+    - ""
+    - "<#A8A29E>Tus tokens: <#1ABC9C>%tokens_balance%"
+  xp-name: "<#FFD45E>XP: <#F2EBDD>%xp%<#6B6457>/%xp_needed%"
+  xp-bar: "%bar% <#A8A29E>%percent%%"
+  disabled-lore:
+    - ""
+    - "<#FF5A5F>Desactivado en este servidor."
+  enchant-lore:
+    - ""
+    - "<#A8A29E>Nivel: <#FFD45E>%level%<#6B6457>/%max% <#6B6457>(azada nv. %required%+)"
+    - "<#2ECC71>Izq <#A8A29E>+1 <#6B6457>(%cost1% tokens)"
+    - "<#2ECC71>Der <#A8A29E>+%five% <#6B6457>(%cost5% tokens)"
+    - "<#2ECC71>Shift <#A8A29E>Máx +%affordable% <#6B6457>(%costmax% tokens)"
+  enchant-max-lore:
+    - ""
+    - "<#2ECC71>Nivel máximo %level%/%max%"
+
+token-shop:
+  buy-lore:
+    - ""
+    - "<#A8A29E>Coste: <#1ABC9C>%cost% tokens"
+    - "<#2ECC71>Clic para canjear"
+  poor-lore:
+    - ""
+    - "<#A8A29E>Coste: <#1ABC9C>%cost% tokens"
+    - "<#FF5A5F>No tienes suficientes tokens"
+
+top:
+  name: "<#FFD45E>#%position% <#F2EBDD>%player%"
+  self-name: "<#2ECC71>#%position% <#F2EBDD>%player% <#2ECC71>(tú)"
+  lore:
+    - "<#A8A29E>Poder: <#2ECC71>%power%"
+    - "<#A8A29E>Generadores: <#F2EBDD>%gens%"
+
+admin-catalog:
+  hint:
+    - ""
+    - "<#FF5A5F>Admin: <#A8A29E>Izq x1 · Der x16 · Shift x64"
+  target-name: "<#FFD45E>Destinatario: <#F2EBDD>%player%"
+  target-lore:
+    - "<#2ECC71>Clic <#A8A29E>elegir otro jugador"
+
+admin-gens:
+  all-owners: "Todos"
+  lore:
+    - "<#A8A29E>Dueño: <#FFD45E>%owner%"
+    - "<#6B6457>%world% %x%, %y%, %z% <#6B6457>(cargado %loaded%)"
+    - "%state% <#6B6457>· <#A8A29E>Nivel <#F2EBDD>%level% <#6B6457>· %mode%"
+    - "<#A8A29E>Guardado: <#F2EBDD>%stored%"
+
+player-picker:
+  lore:
+    - "<#A8A29E>Generadores: <#F2EBDD>%gens%"
+    - "<#2ECC71>Clic para elegir"
+
+admin-players:
+  online-name: "<#2ECC71>● <#FFD45E>%player%"
+  offline-name: "<#6B6457>● <#A8A29E>%player%"
+  lore:
+    - "<#A8A29E>Generadores: <#F2EBDD>%gens% <#FF5A5F>(%corrupted% corruptos)"
+    - ""
+    - "<#2ECC71>Clic para gestionar"
+
+admin-player:
+  online: "<#2ECC71>● Conectado"
+  offline: "<#6B6457>● Desconectado"
+  lore:
+    - "%status%"
+    - "<#A8A29E>Gens: <#F2EBDD>%gens%<#6B6457>/%max% <#6B6457>(+%extra% extra)"
+    - "<#A8A29E>Corruptos: <#FF5A5F>%corrupted%"
+    - "<#A8A29E>Tokens: <#1ABC9C>%tokens%"
+    - "<#A8A29E>Multiplicador: <#2ECC71>+%multiplier% <#6B6457>(total x%total%)"
+    - "<#A8A29E>Prestigio de azada: <#2ECC71>%prestige%"
+    - "<#A8A29E>Vendido: <#FFD45E>%sold%"
+    - "<#A8A29E>Tier más alto: <#F2EBDD>%highest%"
+
+admin-events:
+  default: "por defecto"
+  running: "<#2ECC71>● En curso"
+  idle: "<#6B6457>● Inactivo"
+  lore:
+    - ""
+    - "<#A8A29E>Duración: <#F2EBDD>%time% <#6B6457>· <#A8A29E>Mult: <#F2EBDD>x%multiplier%"
+    - "<#A8A29E>Estado: %state% <#6B6457>(%remaining%) · auto %enabled%"
+    - ""
+    - "<#2ECC71>Clic <#A8A29E>iniciar con la duración y el multiplicador elegidos"
+    - "<#2ECC71>Shift <#A8A29E>detener"

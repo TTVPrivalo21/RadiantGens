@@ -1,0 +1,975 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                      RadiantGens — gens.yml                   ║
+# ╚══════════════════════════════════════════════════════════════╝
+# 28 tiers progresivos listos para usar. Cada tier:
+#   tier: posición en la progresión (la mejora lleva al siguiente número)
+#   block: bloque del generador · interval: segundos entre generaciones
+#   price: precio en la tienda · upgrade-cost: coste de mejorar AL siguiente tier
+#   repair-cost: coste de reparar si se corrompe (-1 = price × corruption.repair-cost-multiplier)
+#   permission: (opcional) permiso para comprarlo/mejorar a él · buyable: aparece a la venta
+#   drops.<id>: entradas ponderadas (weight). Cada una puede tener:
+#     material + amount ("1" o "1-3") + value (venta por unidad) + name/lore/glow/custom-model-data
+#     commands: [lista de comandos de consola, %player% %uuid% %x% %y% %z% %world%] y message
+#     run-offline: true para ejecutar los comandos aunque el dueño esté desconectado
+# También puedes separar tiers en plugins/RadiantGens/generators/*.yml con este mismo formato.
+
+generator-item:
+  name: "%name% <#A8A29E>[T%tier%]"
+  glow: true
+  lore:
+    - "<#A8A29E>Generador de tier <#FFD45E>%tier%"
+    - "%description%"
+    - ""
+    - "<#F2EBDD>Produce cada <#FFD45E>%interval%s"
+    - "<#F2EBDD>Drops:"
+    - "%drops%"
+    - ""
+    - "<#A8A29E>Mejora: <#FFD45E>$%upgrade%"
+    - "<#6B6457>Colócalo para empezar a generar."
+  drop-line: "  <#6B6457>• %drop% <#A8A29E>x%amount% <#6B6457>(%chance%%) <#2ECC71>$%value%"
+
+drop-item:
+  value-line: "<#6B6457>Valor: <#2ECC71>$%value%"
+  command-name: "<#FFB020>Recompensa especial"
+
+tiers:
+  wheat:
+    tier: 1
+    name: "<gradient:#F2EBDD:#FFD45E><b>Generador de Trigo</b></gradient>"
+    block: HAY_BLOCK
+    interval: 6
+    price: 250
+    upgrade-cost: 330
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 1 de 28"
+    drops:
+      normal:
+        material: WHEAT
+        name: "<#F2EBDD>Trigo"
+        amount: "1"
+        value: 2
+        weight: 92
+      enhanced:
+        material: HAY_BLOCK
+        name: "<#2ECC71>Fardo Dorado <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 24
+        weight: 7
+        glow: true
+      rare:
+        material: HAY_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Fardo Dorado Condensado</b></gradient>"
+        amount: "1"
+        value: 120
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  melon:
+    tier: 2
+    name: "<gradient:#F2EBDD:#FFD45E><b>Generador de Sandía</b></gradient>"
+    block: MELON
+    interval: 5.88
+    price: 550
+    upgrade-cost: 726
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 2 de 28"
+    drops:
+      normal:
+        material: MELON_SLICE
+        name: "<#F2EBDD>Rodaja de Sandía"
+        amount: "1"
+        value: 3.8
+        weight: 92
+      enhanced:
+        material: GLISTERING_MELON_SLICE
+        name: "<#2ECC71>Sandía Brillante <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 45.6
+        weight: 7
+        glow: true
+      rare:
+        material: GLISTERING_MELON_SLICE
+        name: "<gradient:#FFD45E:#2ECC71><b>Sandía Brillante Condensado</b></gradient>"
+        amount: "1"
+        value: 228
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  pumpkin:
+    tier: 3
+    name: "<gradient:#F2EBDD:#FFD45E><b>Generador de Calabaza</b></gradient>"
+    block: PUMPKIN
+    interval: 5.76
+    price: 1210
+    upgrade-cost: 1597
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 3 de 28"
+    drops:
+      normal:
+        material: PUMPKIN_SEEDS
+        name: "<#F2EBDD>Semillas de Calabaza"
+        amount: "1"
+        value: 7.22
+        weight: 92
+      enhanced:
+        material: PUMPKIN_PIE
+        name: "<#2ECC71>Tarta de Calabaza <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 86.64
+        weight: 7
+        glow: true
+      rare:
+        material: PUMPKIN_PIE
+        name: "<gradient:#FFD45E:#2ECC71><b>Tarta de Calabaza Condensado</b></gradient>"
+        amount: "1"
+        value: 433.2
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  cobblestone:
+    tier: 4
+    name: "<gradient:#F2EBDD:#FFD45E><b>Generador de Roca</b></gradient>"
+    block: COBBLESTONE
+    interval: 5.64
+    price: 2662
+    upgrade-cost: 3514
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 4 de 28"
+    drops:
+      normal:
+        material: COBBLESTONE
+        name: "<#F2EBDD>Roca"
+        amount: "1"
+        value: 13.72
+        weight: 92
+      enhanced:
+        material: STONE
+        name: "<#2ECC71>Piedra Pulida <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 164.62
+        weight: 7
+        glow: true
+      rare:
+        material: STONE
+        name: "<gradient:#FFD45E:#2ECC71><b>Piedra Pulida Condensado</b></gradient>"
+        amount: "1"
+        value: 823.08
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  oak:
+    tier: 5
+    name: "<gradient:#F2EBDD:#FFD45E><b>Generador de Roble</b></gradient>"
+    block: OAK_LOG
+    interval: 5.52
+    price: 5856
+    upgrade-cost: 7730
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 5 de 28"
+    drops:
+      normal:
+        material: OAK_LOG
+        name: "<#F2EBDD>Tronco de Roble"
+        amount: "1"
+        value: 26.06
+        weight: 92
+      enhanced:
+        material: STRIPPED_OAK_LOG
+        name: "<#2ECC71>Roble Descortezado <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 312.77
+        weight: 7
+        glow: true
+      rare:
+        material: STRIPPED_OAK_LOG
+        name: "<gradient:#FFD45E:#2ECC71><b>Roble Descortezado Condensado</b></gradient>"
+        amount: "1"
+        value: 1563.85
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  coal:
+    tier: 6
+    name: "<gradient:#F2EBDD:#FFD45E><b>Generador de Carbón</b></gradient>"
+    block: COAL_ORE
+    interval: 5.4
+    price: 12884
+    upgrade-cost: 17007
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 6 de 28"
+    drops:
+      normal:
+        material: COAL
+        name: "<#F2EBDD>Carbón"
+        amount: "1"
+        value: 49.52
+        weight: 92
+      enhanced:
+        material: COAL_BLOCK
+        name: "<#2ECC71>Bloque de Carbón <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 594.26
+        weight: 7
+        glow: true
+      rare:
+        material: COAL_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Bloque de Carbón Condensado</b></gradient>"
+        amount: "1"
+        value: 2971.32
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  copper:
+    tier: 7
+    name: "<gradient:#F2EBDD:#FFD45E><b>Generador de Cobre</b></gradient>"
+    block: COPPER_ORE
+    interval: 5.28
+    price: 28345
+    upgrade-cost: 37415
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 7 de 28"
+    drops:
+      normal:
+        material: RAW_COPPER
+        name: "<#F2EBDD>Cobre en Bruto"
+        amount: "1"
+        value: 94.09
+        weight: 92
+      enhanced:
+        material: COPPER_BLOCK
+        name: "<#2ECC71>Bloque de Cobre <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 1129.1
+        weight: 7
+        glow: true
+      tokens:
+        weight: 1
+        run-offline: false
+        commands:
+          - "gens admin tokens give %player% 2 -s"
+        message: "<#1ABC9C>✦ Tu generador ha producido <#FFD45E>2 tokens</#FFD45E>!"
+  iron:
+    tier: 8
+    name: "<gradient:#FFD45E:#FFB020><b>Generador de Hierro</b></gradient>"
+    block: IRON_ORE
+    interval: 5.16
+    price: 62359
+    upgrade-cost: 82314
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 8 de 28"
+    drops:
+      normal:
+        material: RAW_IRON
+        name: "<#F2EBDD>Hierro en Bruto"
+        amount: "1"
+        value: 178.77
+        weight: 92
+      enhanced:
+        material: IRON_INGOT
+        name: "<#2ECC71>Lingote de Hierro <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 2145.29
+        weight: 7
+        glow: true
+      rare:
+        material: IRON_INGOT
+        name: "<gradient:#FFD45E:#2ECC71><b>Lingote de Hierro Condensado</b></gradient>"
+        amount: "1"
+        value: 10726.46
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  redstone:
+    tier: 9
+    name: "<gradient:#FFD45E:#FFB020><b>Generador de Redstone</b></gradient>"
+    block: REDSTONE_ORE
+    interval: 5.04
+    price: 137190
+    upgrade-cost: 181090
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 9 de 28"
+    drops:
+      normal:
+        material: REDSTONE
+        name: "<#F2EBDD>Polvo de Redstone"
+        amount: "1"
+        value: 339.67
+        weight: 92
+      enhanced:
+        material: REDSTONE_BLOCK
+        name: "<#2ECC71>Bloque de Redstone <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 4076.06
+        weight: 7
+        glow: true
+      rare:
+        material: REDSTONE_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Bloque de Redstone Condensado</b></gradient>"
+        amount: "1"
+        value: 20380.28
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  lapis:
+    tier: 10
+    name: "<gradient:#FFD45E:#FFB020><b>Generador de Lapislázuli</b></gradient>"
+    block: LAPIS_ORE
+    interval: 4.92
+    price: 301817
+    upgrade-cost: 398399
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 10 de 28"
+    drops:
+      normal:
+        material: LAPIS_LAZULI
+        name: "<#F2EBDD>Lapislázuli"
+        amount: "1-2"
+        value: 645.38
+        weight: 92
+      enhanced:
+        material: LAPIS_BLOCK
+        name: "<#2ECC71>Bloque de Lapislázuli <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 7744.5
+        weight: 7
+        glow: true
+      rare:
+        material: LAPIS_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Bloque de Lapislázuli Condensado</b></gradient>"
+        amount: "1"
+        value: 38722.52
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  gold:
+    tier: 11
+    name: "<gradient:#FFD45E:#FFB020><b>Generador de Oro</b></gradient>"
+    block: GOLD_ORE
+    interval: 4.8
+    price: 663998
+    upgrade-cost: 876477
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 11 de 28"
+    drops:
+      normal:
+        material: RAW_GOLD
+        name: "<#F2EBDD>Oro en Bruto"
+        amount: "1-2"
+        value: 1226.21
+        weight: 92
+      enhanced:
+        material: GOLD_INGOT
+        name: "<#2ECC71>Lingote de Oro <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 14714.56
+        weight: 7
+        glow: true
+      rare:
+        material: GOLD_INGOT
+        name: "<gradient:#FFD45E:#2ECC71><b>Lingote de Oro Condensado</b></gradient>"
+        amount: "1"
+        value: 73572.8
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  quartz:
+    tier: 12
+    name: "<gradient:#FFD45E:#FFB020><b>Generador de Cuarzo</b></gradient>"
+    block: NETHER_QUARTZ_ORE
+    interval: 4.68
+    price: 1460796
+    upgrade-cost: 1928250
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 12 de 28"
+    drops:
+      normal:
+        material: QUARTZ
+        name: "<#F2EBDD>Cuarzo"
+        amount: "1-2"
+        value: 2329.81
+        weight: 92
+      enhanced:
+        material: QUARTZ_BLOCK
+        name: "<#2ECC71>Bloque de Cuarzo <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 27957.66
+        weight: 7
+        glow: true
+      rare:
+        material: QUARTZ_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Bloque de Cuarzo Condensado</b></gradient>"
+        amount: "1"
+        value: 139788.31
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  iron_block:
+    tier: 13
+    name: "<gradient:#FFD45E:#FFB020><b>Generador de Hierro Macizo</b></gradient>"
+    block: IRON_BLOCK
+    interval: 4.56
+    price: 3213751
+    upgrade-cost: 4242151
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 13 de 28"
+    drops:
+      normal:
+        material: IRON_INGOT
+        name: "<#F2EBDD>Lingote Templado"
+        amount: "1-2"
+        value: 4426.63
+        weight: 92
+      enhanced:
+        material: IRON_BLOCK
+        name: "<#2ECC71>Hierro Macizo <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 53119.56
+        weight: 7
+        glow: true
+      rare:
+        material: IRON_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Hierro Macizo Condensado</b></gradient>"
+        amount: "1"
+        value: 265597.79
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  gold_block:
+    tier: 14
+    name: "<gradient:#FFD45E:#FFB020><b>Generador de Oro Macizo</b></gradient>"
+    block: GOLD_BLOCK
+    interval: 4.44
+    price: 7070251
+    upgrade-cost: 9332732
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 14 de 28"
+    drops:
+      normal:
+        material: GOLD_INGOT
+        name: "<#F2EBDD>Lingote Real"
+        amount: "1-2"
+        value: 8410.6
+        weight: 92
+      enhanced:
+        material: GOLD_BLOCK
+        name: "<#2ECC71>Oro Macizo <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 100927.16
+        weight: 7
+        glow: true
+      tokens:
+        weight: 1
+        run-offline: false
+        commands:
+          - "gens admin tokens give %player% 5 -s"
+        message: "<#1ABC9C>✦ Tu generador ha producido <#FFD45E>5 tokens</#FFD45E>!"
+  amethyst:
+    tier: 15
+    name: "<gradient:#2ECC71:#1ABC9C><b>Generador de Amatista</b></gradient>"
+    block: AMETHYST_BLOCK
+    interval: 4.32
+    price: 15554553
+    upgrade-cost: 20532010
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 15 de 28"
+    drops:
+      normal:
+        material: AMETHYST_SHARD
+        name: "<#F2EBDD>Fragmento de Amatista"
+        amount: "1-2"
+        value: 15980.13
+        weight: 92
+      enhanced:
+        material: AMETHYST_CLUSTER
+        name: "<#2ECC71>Racimo de Amatista <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 191761.6
+        weight: 7
+        glow: true
+      rare:
+        material: AMETHYST_CLUSTER
+        name: "<gradient:#FFD45E:#2ECC71><b>Racimo de Amatista Condensado</b></gradient>"
+        amount: "1"
+        value: 958808.02
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  diamond:
+    tier: 16
+    name: "<gradient:#2ECC71:#1ABC9C><b>Generador de Diamante</b></gradient>"
+    block: DIAMOND_ORE
+    interval: 4.2
+    price: 34220017
+    upgrade-cost: 45170422
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 16 de 28"
+    drops:
+      normal:
+        material: DIAMOND
+        name: "<#F2EBDD>Diamante"
+        amount: "1-2"
+        value: 30362.25
+        weight: 92
+      enhanced:
+        material: DIAMOND_BLOCK
+        name: "<#2ECC71>Bloque de Diamante <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 364347.05
+        weight: 7
+        glow: true
+      rare:
+        material: DIAMOND_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Bloque de Diamante Condensado</b></gradient>"
+        amount: "1"
+        value: 1821735.24
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  emerald:
+    tier: 17
+    name: "<gradient:#2ECC71:#1ABC9C><b>Generador de Esmeralda</b></gradient>"
+    block: EMERALD_ORE
+    interval: 4.08
+    price: 75284037
+    upgrade-cost: 99374929
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 17 de 28"
+    drops:
+      normal:
+        material: EMERALD
+        name: "<#F2EBDD>Esmeralda"
+        amount: "1-2"
+        value: 57688.28
+        weight: 92
+      enhanced:
+        material: EMERALD_BLOCK
+        name: "<#2ECC71>Bloque de Esmeralda <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 692259.39
+        weight: 7
+        glow: true
+      rare:
+        material: EMERALD_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Bloque de Esmeralda Condensado</b></gradient>"
+        amount: "1"
+        value: 3461296.96
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  prismarine:
+    tier: 18
+    name: "<gradient:#2ECC71:#1ABC9C><b>Generador de Prismarina</b></gradient>"
+    block: PRISMARINE
+    interval: 3.96
+    price: 165624882
+    upgrade-cost: 218624845
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 18 de 28"
+    drops:
+      normal:
+        material: PRISMARINE_SHARD
+        name: "<#F2EBDD>Fragmento de Prismarina"
+        amount: "1-2"
+        value: 109607.74
+        weight: 92
+      enhanced:
+        material: PRISMARINE_CRYSTALS
+        name: "<#2ECC71>Cristales de Prismarina <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 1315292.85
+        weight: 7
+        glow: true
+      rare:
+        material: PRISMARINE_CRYSTALS
+        name: "<gradient:#FFD45E:#2ECC71><b>Cristales de Prismarina Condensado</b></gradient>"
+        amount: "1"
+        value: 6576464.23
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  obsidian:
+    tier: 19
+    name: "<gradient:#2ECC71:#1ABC9C><b>Generador de Obsidiana</b></gradient>"
+    block: OBSIDIAN
+    interval: 3.84
+    price: 364374741
+    upgrade-cost: 480974658
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 19 de 28"
+    drops:
+      normal:
+        material: OBSIDIAN
+        name: "<#F2EBDD>Obsidiana"
+        amount: "1-2"
+        value: 208254.7
+        weight: 92
+      enhanced:
+        material: CRYING_OBSIDIAN
+        name: "<#2ECC71>Obsidiana Llorosa <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 2499056.41
+        weight: 7
+        glow: true
+      rare:
+        material: CRYING_OBSIDIAN
+        name: "<gradient:#FFD45E:#2ECC71><b>Obsidiana Llorosa Condensado</b></gradient>"
+        amount: "1"
+        value: 12495282.04
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  glowstone:
+    tier: 20
+    name: "<gradient:#2ECC71:#1ABC9C><b>Generador de Piedra Luminosa</b></gradient>"
+    block: GLOWSTONE
+    interval: 3.72
+    price: 801624430
+    upgrade-cost: 1058144248
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 20 de 28"
+    drops:
+      normal:
+        material: GLOWSTONE_DUST
+        name: "<#F2EBDD>Polvo Luminoso"
+        amount: "1-3"
+        value: 395683.93
+        weight: 92
+      enhanced:
+        material: GLOWSTONE
+        name: "<#2ECC71>Piedra Luminosa <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 4748207.17
+        weight: 7
+        glow: true
+      rare:
+        material: GLOWSTONE
+        name: "<gradient:#FFD45E:#2ECC71><b>Piedra Luminosa Condensado</b></gradient>"
+        amount: "1"
+        value: 23741035.87
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  purpur:
+    tier: 21
+    name: "<gradient:#2ECC71:#1ABC9C><b>Generador de Purpur</b></gradient>"
+    block: PURPUR_BLOCK
+    interval: 3.6
+    price: 1763573747
+    upgrade-cost: 2327917346
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 21 de 28"
+    drops:
+      normal:
+        material: CHORUS_FRUIT
+        name: "<#F2EBDD>Fruta Coral"
+        amount: "1-3"
+        value: 751799.47
+        weight: 92
+      enhanced:
+        material: POPPED_CHORUS_FRUIT
+        name: "<#2ECC71>Fruta Coral Reventada <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 9021593.63
+        weight: 7
+        glow: true
+      tokens:
+        weight: 1
+        run-offline: false
+        commands:
+          - "gens admin tokens give %player% 10 -s"
+        message: "<#1ABC9C>✦ Tu generador ha producido <#FFD45E>10 tokens</#FFD45E>!"
+  magma:
+    tier: 22
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Generador de Magma</b></gradient>"
+    block: MAGMA_BLOCK
+    interval: 3.48
+    price: 3879862243
+    upgrade-cost: 5121418160
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 22 de 28"
+    drops:
+      normal:
+        material: MAGMA_CREAM
+        name: "<#F2EBDD>Crema de Magma"
+        amount: "1-3"
+        value: 1428418.99
+        weight: 92
+      enhanced:
+        material: BLAZE_ROD
+        name: "<#2ECC71>Vara de Blaze <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 17141027.9
+        weight: 7
+        glow: true
+      rare:
+        material: BLAZE_ROD
+        name: "<gradient:#FFD45E:#2ECC71><b>Vara de Blaze Condensado</b></gradient>"
+        amount: "1"
+        value: 85705139.48
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  slime:
+    tier: 23
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Generador de Slime</b></gradient>"
+    block: SLIME_BLOCK
+    interval: 3.36
+    price: 8535696934
+    upgrade-cost: 11267119953
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 23 de 28"
+    drops:
+      normal:
+        material: SLIME_BALL
+        name: "<#F2EBDD>Bola de Slime"
+        amount: "1-3"
+        value: 2713996.08
+        weight: 92
+      enhanced:
+        material: SLIME_BLOCK
+        name: "<#2ECC71>Bloque de Slime <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 32567953
+        weight: 7
+        glow: true
+      rare:
+        material: SLIME_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Bloque de Slime Condensado</b></gradient>"
+        amount: "1"
+        value: 162839765.02
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  honey:
+    tier: 24
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Generador de Miel</b></gradient>"
+    block: HONEY_BLOCK
+    interval: 3.24
+    price: 18778533255
+    upgrade-cost: 24787663897
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 24 de 28"
+    drops:
+      normal:
+        material: HONEYCOMB
+        name: "<#F2EBDD>Panal"
+        amount: "1-3"
+        value: 5156592.56
+        weight: 92
+      enhanced:
+        material: HONEY_BOTTLE
+        name: "<#2ECC71>Botella de Miel <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 61879110.71
+        weight: 7
+        glow: true
+      rare:
+        material: HONEY_BOTTLE
+        name: "<gradient:#FFD45E:#2ECC71><b>Botella de Miel Condensado</b></gradient>"
+        amount: "1"
+        value: 309395553.53
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  diamond_block:
+    tier: 25
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Generador de Diamante Macizo</b></gradient>"
+    block: DIAMOND_BLOCK
+    interval: 3.12
+    price: 41312773161
+    upgrade-cost: 54532860573
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 25 de 28"
+    drops:
+      normal:
+        material: DIAMOND
+        name: "<#F2EBDD>Diamante Tallado"
+        amount: "1-3"
+        value: 9797525.86
+        weight: 92
+      enhanced:
+        material: DIAMOND_BLOCK
+        name: "<#2ECC71>Diamante Macizo <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 117570310.34
+        weight: 7
+        glow: true
+      rare:
+        material: DIAMOND_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Diamante Macizo Condensado</b></gradient>"
+        amount: "1"
+        value: 587851551.72
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  emerald_block:
+    tier: 26
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Generador de Esmeralda Maciza</b></gradient>"
+    block: EMERALD_BLOCK
+    interval: 3
+    price: 90888100954
+    upgrade-cost: 119972293260
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 26 de 28"
+    drops:
+      normal:
+        material: EMERALD
+        name: "<#F2EBDD>Esmeralda Tallada"
+        amount: "1-3"
+        value: 18615299.14
+        weight: 92
+      enhanced:
+        material: EMERALD_BLOCK
+        name: "<#2ECC71>Esmeralda Maciza <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 223383589.65
+        weight: 7
+        glow: true
+      rare:
+        material: EMERALD_BLOCK
+        name: "<gradient:#FFD45E:#2ECC71><b>Esmeralda Maciza Condensado</b></gradient>"
+        amount: "1"
+        value: 1116917948.26
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  ancient_debris:
+    tier: 27
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Generador de Escombros Ancestrales</b></gradient>"
+    block: ANCIENT_DEBRIS
+    interval: 3
+    price: 199953822100
+    upgrade-cost: 263939045171
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 27 de 28"
+    drops:
+      normal:
+        material: NETHERITE_SCRAP
+        name: "<#F2EBDD>Fragmento de Netherita"
+        amount: "1-3"
+        value: 35369068.36
+        weight: 92
+      enhanced:
+        material: NETHERITE_INGOT
+        name: "<#2ECC71>Lingote de Netherita <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 424428820.34
+        weight: 7
+        glow: true
+      rare:
+        material: NETHERITE_INGOT
+        name: "<gradient:#FFD45E:#2ECC71><b>Lingote de Netherita Condensado</b></gradient>"
+        amount: "1"
+        value: 2122144101.69
+        weight: 1
+        glow: true
+        lore:
+          - "<#A8A29E>Drop raro de alto valor"
+  netherite:
+    tier: 28
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Generador de Netherita</b></gradient>"
+    block: NETHERITE_BLOCK
+    interval: 3
+    price: 439898408619
+    upgrade-cost: 0
+    repair-cost: -1
+    buyable: true
+    description:
+      - "<#6B6457>Tier 28 de 28"
+    drops:
+      normal:
+        material: NETHERITE_INGOT
+        name: "<#F2EBDD>Lingote Forjado"
+        amount: "1-3"
+        value: 67201229.89
+        weight: 92
+      enhanced:
+        material: NETHERITE_BLOCK
+        name: "<#2ECC71>Netherita Maciza <#A8A29E>(Mejorado)"
+        amount: "1"
+        value: 806414758.64
+        weight: 7
+        glow: true
+      tokens:
+        weight: 1
+        run-offline: false
+        commands:
+          - "gens admin tokens give %player% 25 -s"
+        message: "<#1ABC9C>✦ Tu generador ha producido <#FFD45E>25 tokens</#FFD45E>!"

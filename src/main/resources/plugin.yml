@@ -1,0 +1,57 @@
+name: RadiantGens
+version: '${project.version}'
+main: dev.privalo.gens.RadiantGens
+api-version: '1.21'
+description: '${project.description}'
+author: Privalo21
+website: https://github.com/TTVPrivalo21/RadiantGens
+softdepend: [Vault, PlaceholderAPI, WorldGuard, RadiantClaims, ShopGUIPlus, Essentials]
+
+commands:
+  gens:
+    description: Menú principal de generadores (shop, upgrade, list, hoe, tokens, settings, top, admin).
+    usage: /gens [shop|upgrade|list|hoe|tokens|settings|top|help|admin]
+    aliases: [gen, generators, generadores, radiantgens]
+  hoe:
+    description: Abre el menú de mejora de la Harvester Hoe que tienes en la mano.
+    usage: /hoe
+    aliases: [azada, harvesterhoe]
+  sell:
+    description: Vende los drops de generadores y los ítems con valor de tu inventario.
+    usage: /sell [all|hand]
+    aliases: [vender]
+
+permissions:
+  radiantgens.use:
+    description: Usar generadores, /gens y sus menús.
+    default: true
+  radiantgens.hoe:
+    description: Usar la Harvester Hoe y /hoe.
+    default: true
+  radiantgens.sell:
+    description: Usar /sell.
+    default: true
+  radiantgens.sellwand:
+    description: Comprar y usar sellwands.
+    default: true
+  radiantgens.autosell:
+    description: Activar el auto-sell de generadores en Ajustes.
+    default: op
+  radiantgens.bypass.slots:
+    description: Colocar generadores sin límite de slots.
+    default: op
+  radiantgens.bypass.cost:
+    description: Mejorar niveles y reparar generadores sin pagar.
+    default: false
+  radiantgens.bypass.protection:
+    description: Ignorar WorldGuard/RadiantClaims al colocar gens, usar sellwands y cosechar en área.
+    default: false
+  radiantgens.admin:
+    description: /gens admin, entrega rápida, explorador de generadores, jugadores, eventos y reload.
+    default: op
+    children:
+      radiantgens.use: true
+      radiantgens.hoe: true
+      radiantgens.sell: true
+      radiantgens.sellwand: true
+      radiantgens.autosell: true

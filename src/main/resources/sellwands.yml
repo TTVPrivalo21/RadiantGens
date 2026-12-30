@@ -1,0 +1,87 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                   RadiantGens — sellwands.yml                 ║
+# ╚══════════════════════════════════════════════════════════════╝
+# La Sellwand es una VARITA DE BLAZE (BLAZE_ROD), distinta de la Harvester Hoe de cultivos.
+#  · Clic derecho sobre un cofre (los cofres dobles venden las dos mitades), cofre trampa, barril o shulker:
+#    vende todo lo vendible que contiene.
+#  · Clic derecho al aire: vende tu propio inventario (la varita y los ítems de RadiantGens nunca se venden).
+#  · Shift + clic derecho: vende los ítems tirados a tu alrededor (nunca los de zonas protegidas ni los
+#    drops de los generadores de otros jugadores).
+# Multiplicador final = rango × personal × prestigio de azada × evento × multiplicador de la sellwand.
+# Se respetan WorldGuard, RadiantClaims y cualquier plugin que bloquee el acceso al contenedor (LWC, Bolt...).
+# radiantgens.bypass.protection ignora esas protecciones.
+
+item:
+  material: BLAZE_ROD       # material por defecto de todas las sellwands (cada tier puede cambiarlo)
+  glow: true
+  infinite-text: "∞"
+  # %tier_lore% se sustituye por la lore propia del tier
+  lore:
+    - "%tier_lore%"
+    - ""
+    - "<#A8A29E>Clic derecho en un cofre, barril o"
+    - "<#A8A29E>shulker para vender su contenido."
+    - "<#A8A29E>Clic al aire: vende tu inventario."
+    - "<#A8A29E>Shift + clic: vende los ítems cercanos."
+    - ""
+    - "<#FFB020>Usos: <#F2EBDD>%uses%<#6B6457>/%max_uses%"
+    - "<#2ECC71>Multiplicador: <#F2EBDD>x%multiplier%"
+
+use:
+  cooldown-ms: 600
+  # contenedores válidos; SHULKER_BOX incluye los 17 colores
+  containers: [CHEST, TRAPPED_CHEST, BARREL, SHULKER_BOX]
+  inventory:
+    enabled: true           # clic derecho al aire vende el inventario del jugador
+  nearby:
+    enabled: true           # shift + clic derecho vende los ítems tirados cerca
+    radius: 6
+
+feedback:
+  chat: true
+  breakdown: true           # segunda línea con el desglose de multiplicadores
+  actionbar: true
+  sound: "block.note_block.pling:1:1.8"
+  break-sound: "entity.item.break:1:1"
+  particle: HAPPY_VILLAGER
+  particle-count: 24
+
+# Cada tier: name, lore, material (opcional, BLAZE_ROD por defecto), glow, custom-model-data (0 = ninguno),
+# uses (-1 = infinita), multiplier y price (-1 = no aparece en la tienda).
+tiers:
+  basic:
+    name: "<gradient:#FFD45E:#FFB020><b>Sellwand Básica</b></gradient>"
+    lore:
+      - "<#6B6457>Una varita de blaze tibia."
+    glow: false
+    custom-model-data: 0
+    uses: 50
+    multiplier: 1.0
+    price: 25000
+  advanced:
+    name: "<gradient:#FFB020:#2ECC71><b>Sellwand Avanzada</b></gradient>"
+    lore:
+      - "<#6B6457>Arde con el brillo del oro."
+    glow: true
+    custom-model-data: 0
+    uses: 250
+    multiplier: 1.5
+    price: 250000
+  master:
+    name: "<gradient:#2ECC71:#1ABC9C><b>Sellwand Maestra</b></gradient>"
+    lore:
+      - "<#6B6457>Forjada en el corazón del Nether."
+    glow: true
+    custom-model-data: 0
+    uses: 1000
+    multiplier: 2.0
+    price: 1500000
+  infinite:
+    name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Sellwand Infinita</b></gradient>"
+    lore:
+      - "<#6B6457>Nunca se apaga."
+    glow: true
+    custom-model-data: 0
+    uses: -1
+    multiplier: 2.5
+    price: 5000000

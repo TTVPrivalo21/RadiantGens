@@ -1,0 +1,313 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                     RadiantGens — config.yml                  ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Paleta: oro #FFD45E · ámbar #FFB020 · esmeralda #2ECC71 · turquesa #1ABC9C
+#         texto #F2EBDD · secundario #A8A29E · tenue #6B6457 · error #FF5A5F
+# Las duraciones aceptan 30s, 15m, 2h, 1h30m. Los sonidos son "clave:volumen:tono".
+
+# Persistencia: sqlite (por defecto, data.db) o yaml (data/players/*.yml + data/generators.yml).
+# Todas las escrituras van a un único hilo de E/S, son atómicas (transacción SQLite o archivo temporal +
+# move) y se vuelcan al apagar. El guardado al salir siempre se ejecuta antes que la carga al volver a entrar.
+storage:
+  type: sqlite
+  sqlite-file: data.db
+  autosave: 2m
+
+# Comprobador de actualizaciones asíncrono (timeout 5 s). Errores de red y 404 se ignoran en silencio.
+# Si una clave falta o es inválida tras un reload se usa el valor de esta copia del .jar.
+update-checker:
+  enabled: true
+  source: github            # github | spigot
+  github-repo: "TTVPrivalo21/RadiantGens"
+  spigot-author-url: "https://www.spigotmc.org/resources/authors/thekillerv2.1619961/"
+  spigot-resource-id: 0     # 0 = buscar el recurso "RadiantGens" entre los del autor
+  notify-admins-on-join: true
+
+hooks:
+  worldguard: true          # respetar regiones (colocar gens, sellwands, cosecha en área)
+  radiantclaims: true       # respetar parcelas de RadiantClaims (rol MEMBER o superior)
+  placeholderapi: true
+  # true = antes de cosechar cada bloque extra en área se lanza un BlockBreakEvent simulado para que
+  # cualquier otro plugin de protección (GriefPrevention, Towny, Lands...) pueda cancelarlo.
+  # Déjalo en false si usas plugins que pagan por romper bloques (Jobs, McMMO): podrían premiar la simulación.
+  # WorldGuard y RadiantClaims se comprueban siempre, sin necesidad de esta opción.
+  simulate-break-event: false
+
+economy:
+  symbol: "$"
+  use-vault-format: false   # true = usar Economy#format de Vault en vez de "$1.2K"
+
+# ── Generadores ──
+generators:
+  tick-interval: 5          # ticks entre pasadas del bucle de generación
+  max-per-run: 2500         # máximo de generadores que producen por pasada (el resto en la siguiente)
+  require-owner-online: false
+  restore-from-chunks: true # restaurar gens desde la copia PDC del chunk si faltan en la base de datos
+  disabled-worlds: []
+  delivery:
+    # DROP: una sola entidad de ítem por generador que se apila (sin inundar el mundo).
+    # VIRTUAL: los drops se guardan en el generador y se recogen con clic derecho o desde "Mis Generadores".
+    mode: DROP
+    adjacent-containers: true   # cofres/barriles/tolvas/shulkers pegados al gen reciben los drops primero
+    cap-entities: true          # si la entidad del gen está llena, el resto va al buffer virtual
+    virtual-capacity: 2304      # ítems máximos en el buffer virtual de cada generador
+    # Modos que cada jugador puede elegir por generador desde su menú (AUTO siempre está disponible):
+    #   AUTO    = cadena normal (contenedor pegado → entidad apilada → buffer virtual), según "mode"
+    #   STORAGE = todo al almacén virtual del generador (se recoge desde su menú)
+    #   GROUND  = siempre al suelo (una sola entidad apilada)
+    allowed-modes: [AUTO, STORAGE, GROUND]
+  # Niveles internos: mejoran la velocidad de un generador sin cambiar de tier.
+  levels:
+    max: 10                     # 0 desactiva los niveles
+    speed-per-level: 0.05       # +5 % de velocidad por nivel
+    cost-multiplier: 0.2        # coste del nivel 1 = precio del tier × multiplicador
+    cost-growth: 1.4            # cada nivel cuesta ×1.4 más que el anterior
+    reset-on-tier-upgrade: true # al subir de tier el nivel vuelve a 0
+  # Clic derecho sobre un generador abre su menú propio.
+  interact:
+    others-can-view: true       # los demás jugadores ven el menú en modo solo lectura
+    sneak-action: UPGRADE       # Shift + clic derecho: MENU | UPGRADE | LEVEL | COLLECT | NONE
+
+slots:
+  default: 15               # también radiantgens.slots.<n> (se usa el mayor) + slots extra comprados
+  hard-cap: 500
+
+shop:
+  progressive: true         # solo se pueden comprar tiers hasta el más alto desbloqueado + tiers-ahead
+  free-tiers: 1
+  tiers-ahead: 1
+
+# Generadores que recibe un jugador la primera vez que entra ("tier:cantidad", id o número de tier).
+on-join-generators:
+  enabled: true
+  items:
+    - "wheat:3"
+    - "melon:1"
+  give-hoe: true
+
+# ── Generadores corruptos ──
+corruption:
+  enabled: true
+  chance: 0.0008            # probabilidad por ciclo de generación
+  min-tier: 3               # los tiers inferiores nunca se corrompen
+  repair-cost-multiplier: 0.25   # coste = precio del tier × multiplicador (o repair-cost del tier)
+  allow-pickup: false       # false = hay que repararlo antes de recogerlo
+  repair-on-interact: false # true = clic derecho repara directamente; false = el menú muestra el botón de reparar
+  particle: LARGE_SMOKE
+
+# ── Confirmaciones de los menús ──
+confirmations:
+  money-threshold: 100000   # compras/mejoras de este coste o más piden confirmación (0 = nunca)
+  token-threshold: 5000     # canjes de tokens de este coste o más piden confirmación (0 = nunca)
+  pickup: true              # recoger un generador al inventario desde su menú
+  collect-all: true         # "Recoger Todo"
+  repair-all: true          # "Reparar Todo"
+  upgrade-all: true         # mejorar todos los generadores de un tier
+  prestige: true            # prestigio de la Harvester Hoe
+
+# ── Venta ──
+sell:
+  default-mode: all         # /sell sin argumentos: all | hand
+
+auto-sell:
+  generators: true          # con el ajuste Auto-Sell activo y radiantgens.autosell, los drops se venden al generarse
+  summary-interval: 60s     # resumen periódico del dinero ganado por auto-sell
+
+multipliers:
+  max-total: 50
+  # radiantgens.multiplier.<rango> suma este bonus (se usa el mayor). 1 + bonus + multiplicador personal.
+  permissions:
+    vip: 0.25
+    mvp: 0.5
+    elite: 1.0
+  # bonus de venta por cada prestigio de la Harvester Hoe (el mejor prestigio alcanzado se guarda en el jugador)
+  prestige-bonus: 0.05
+
+# Las sellwands (varitas de blaze) se configuran en sellwands.yml.
+
+# ── Eventos dinámicos ──
+events:
+  start-sound: "entity.player.levelup:1:0.8"
+  # duraciones y multiplicadores que se alternan en el menú admin de eventos (clic en los selectores)
+  admin-durations: [5m, 10m, 15m, 30m, 1h, 2h]
+  admin-multipliers: [1.5, 2.0, 3.0, 5.0]
+  bossbar:
+    enabled: true
+    title: "%event% <#A8A29E>· <#F2EBDD>%time% <#A8A29E>restantes"
+  auto:
+    enabled: true
+    interval: 2h
+    min-players: 3
+    types: [SELL_MULTIPLIER, GENERATOR_UPGRADE, GENERATOR_SPEED, DROP_MULTIPLIER, MIXED_UP]
+  types:
+    SELL_MULTIPLIER:
+      enabled: true
+      name: "<gradient:#FFD45E:#FFB020><b>Venta x2</b></gradient>"
+      description: "<#A8A29E>Todas las ventas valen el doble."
+      icon: GOLD_INGOT
+      multiplier: 2.0
+      duration: 15m
+      bossbar-color: YELLOW
+    GENERATOR_UPGRADE:
+      enabled: true
+      name: "<gradient:#2ECC71:#1ABC9C><b>Mejora de Generadores</b></gradient>"
+      description: "<#A8A29E>Los generadores producen drops de un tier superior."
+      icon: EXPERIENCE_BOTTLE
+      multiplier: 1             # número de tiers que suben los drops
+      duration: 10m
+      bossbar-color: GREEN
+    GENERATOR_SPEED:
+      enabled: true
+      name: "<gradient:#FFB020:#FF5A5F><b>Generación Rápida</b></gradient>"
+      description: "<#A8A29E>Los generadores producen el doble de rápido."
+      icon: SUGAR
+      multiplier: 2.0
+      duration: 10m
+      bossbar-color: RED
+    DROP_MULTIPLIER:
+      enabled: true
+      name: "<gradient:#1ABC9C:#2ECC71><b>Drops x2</b></gradient>"
+      description: "<#A8A29E>Cada generación entrega el doble de ítems."
+      icon: CHEST
+      multiplier: 2.0
+      duration: 15m
+      bossbar-color: BLUE
+    MIXED_UP:
+      enabled: true
+      name: "<gradient:#FFD45E:#2ECC71:#1ABC9C><b>Mezcla Caótica</b></gradient>"
+      description: "<#A8A29E>Los generadores producen drops de tiers aleatorios."
+      icon: SPLASH_POTION
+      multiplier: 1
+      duration: 5m
+      bossbar-color: PURPLE
+
+sounds:
+  place: "block.amethyst_block.place:1:1.2"
+  pickup: "entity.item.pickup:1:1"
+  upgrade: "block.anvil.use:0.7:1.4"
+  repair: "block.smithing_table.use:1:1.2"
+  corrupted: "block.respawn_anchor.deplete:1:0.8"
+  collect: "entity.item.pickup:1:0.8"
+  buy: "entity.experience_orb.pickup:1:1.2"
+  sell: "block.note_block.pling:0.8:1.6"
+  level-up: "entity.player.levelup:1:1.2"
+  prestige: "ui.toast.challenge_complete:1:1"
+
+messages:
+  prefix: "<gradient:#FFD45E:#FFB020><b>Radiant</b></gradient><gradient:#2ECC71:#1ABC9C><b>Gens</b></gradient> <#6B6457>» <#F2EBDD>"
+  no-permission: "<#FF5A5F>No tienes permiso para hacer eso."
+  players-only: "<#FF5A5F>Este comando solo puede usarlo un jugador."
+  unknown-command: "<#FF5A5F>Subcomando desconocido. Usa <#FFD45E>/gens help</#FFD45E>."
+  usage: "<#A8A29E>Uso: <#FFD45E>%usage%"
+  invalid-number: "<#FF5A5F>'%value%' no es un número válido."
+  player-not-found: "<#FF5A5F>No se encontró al jugador <#FFD45E>%player%</#FFD45E>."
+  no-economy: "<#FF5A5F>No hay economía (Vault) disponible."
+  not-enough-money: "<#FF5A5F>Necesitas <#FFD45E>%cost%</#FFD45E> para hacer eso."
+  not-enough-tokens: "<#FF5A5F>Necesitas <#2ECC71>%cost% tokens</#2ECC71>."
+  protected-area: "<#FF5A5F>No puedes hacer eso en esta zona protegida."
+  reloaded: "<#2ECC71>Configuración recargada en <#FFD45E>%ms% ms</#FFD45E>."
+  max-tier-label: "<#2ECC71>Tier máximo"
+  update-available: "<#FFB020>Nueva versión <#FFD45E>%latest%</#FFD45E> disponible en %source% (tienes %installed%). <click:open_url:'%url%'><#2ECC71><u>Descargar</u></#2ECC71></click>"
+  help: |-
+    <gradient:#FFD45E:#2ECC71><b>RadiantGens</b></gradient> <#6B6457>— <#A8A29E>comandos
+    <#FFD45E>/gens <#A8A29E>menú principal
+    <#FFD45E>/gens shop <#A8A29E>tienda de generadores
+    <#FFD45E>/gens upgrade <#A8A29E>mejora rápida
+    <#FFD45E>/gens list <#A8A29E>tus generadores
+    <#FFD45E>/gens tokens <#A8A29E>tokens y tienda de tokens
+    <#FFD45E>/gens settings <#A8A29E>ajustes personales
+    <#FFD45E>/gens top <#A8A29E>ranking
+    <#FFD45E>/hoe <#A8A29E>mejoras de la Harvester Hoe
+    <#FFD45E>/sell [all|hand] <#A8A29E>vender
+  help-admin: |-
+    <#FFB020>/gens admin gui
+    <#FFB020>/gens admin givegen <jugador> <tier> [cantidad]
+    <#FFB020>/gens admin givehoe <jugador> [nivel]
+    <#FFB020>/gens admin givesellwand <jugador> <tier> [usos]
+    <#FFB020>/gens admin tokens <give|set|take> <jugador> <cantidad>
+    <#FFB020>/gens admin slots <add|set> <jugador> <cantidad>
+    <#FFB020>/gens admin event <start|stop> [tipo] [segundos]
+    <#FFB020>/gens admin reload
+
+  # generadores
+  gen-placed: "<#2ECC71>Generador colocado: %tier% <#A8A29E>(%used%/%max%)"
+  gen-removed: "<#FFB020>Generador recogido: %tier% <#A8A29E>(%used%/%max%)"
+  gen-slots-full: "<#FF5A5F>No te quedan slots de generador <#A8A29E>(%used%/%max%)<#FF5A5F>."
+  gen-disabled-world: "<#FF5A5F>No puedes colocar generadores en este mundo."
+  gen-not-owner: "<#FF5A5F>Ese generador no es tuyo."
+  gen-info-other: "<#A8A29E>Generador %tier% <#A8A29E>de <#FFD45E>%owner%</#FFD45E>."
+  gen-missing-tier: "<#FF5A5F>Este generador usa el tier '%tier%', que ya no existe en la configuración."
+  gen-collected: "<#2ECC71>Has recogido <#FFD45E>%amount%</#FFD45E> ítems de tus generadores."
+  gen-nothing-stored: "<#A8A29E>Tus generadores no tienen nada guardado."
+  gen-upgraded: "<#2ECC71>Mejorado %from% <#A8A29E>→ %to% <#A8A29E>(%cost%)"
+  gen-upgraded-many: "<#2ECC71>Mejorados <#FFD45E>%amount%</#FFD45E> generadores: %from% <#A8A29E>→ %to%"
+  gen-max-tier: "<#FFB020>Ese generador ya está en el tier máximo."
+  gen-bought: "<#2ECC71>Has comprado <#FFD45E>%amount%x</#FFD45E> %tier% <#A8A29E>por %cost%."
+  tier-locked: "<#FF5A5F>Aún no has desbloqueado %tier%<#FF5A5F>."
+  tier-not-found: "<#FF5A5F>No existe el tier '%tier%'."
+  starter-given: "<#2ECC71>¡Bienvenido! Has recibido <#FFD45E>%amount%</#FFD45E> generadores iniciales. Usa <#FFD45E>/gens</#FFD45E>."
+  gen-corrupted: "<#FF5A5F>⚠ Tu generador %tier% <#FF5A5F>en %world% %x% %y% %z% se ha corrompido. Haz clic derecho para repararlo."
+  gen-corrupted-blocked: "<#FF5A5F>Repara el generador antes de mejorarlo."
+  gen-corrupted-pickup: "<#FF5A5F>Repara el generador corrupto antes de recogerlo."
+  gen-repaired: "<#2ECC71>Generador %tier% <#2ECC71>reparado <#A8A29E>(%cost%)."
+  gen-repaired-all: "<#2ECC71>Reparados <#FFD45E>%amount%</#FFD45E> generadores <#A8A29E>(%cost%)."
+  gen-repair-none: "<#A8A29E>No hay generadores corruptos que puedas reparar."
+  gen-gone: "<#FFB020>Ese generador ya no existe (fue recogido o eliminado)."
+  gen-level-up: "<#2ECC71>Generador subido a nivel <#FFD45E>%level%</#FFD45E><#6B6457>/%max% <#A8A29E>(+%speed%% velocidad · %cost%)"
+  gen-level-max: "<#FFB020>Ese generador ya está en el nivel máximo (%max%)."
+  gen-mode: "<#A8A29E>Modo de entrega → %mode%"
+
+  # eventos
+  event-started: "<#FFD45E>✦ Evento %event% <#FFD45E>activo durante <#F2EBDD>%time%</#F2EBDD>! %description%"
+  event-ended: "<#A8A29E>El evento %event% <#A8A29E>ha terminado."
+  event-none: "<#A8A29E>No hay ningún evento activo."
+  event-status: "<#A8A29E>Evento activo: %event% <#A8A29E>(%time% restantes)"
+  event-unknown: "<#FF5A5F>Evento desconocido '%event%'. Usa SELL_MULTIPLIER, GENERATOR_UPGRADE, GENERATOR_SPEED, DROP_MULTIPLIER o MIXED_UP."
+
+  # venta
+  sold: "<#2ECC71>Vendidos <#FFD45E>%items%</#FFD45E> ítems por <#FFD45E>%money%</#FFD45E> <#A8A29E>(x%multiplier%)"
+  sell-failed: "<#FF5A5F>La economía rechazó el pago: no se vendió nada."
+  sell-nothing: "<#A8A29E>No tienes nada que se pueda vender."
+  auto-sell-summary: "<#2ECC71>Auto-Sell: <#FFD45E>+$%money%</#FFD45E> <#A8A29E>(%items% ítems)"
+  sellwand-sold: "<#2ECC71>Sellwand: <#FFD45E>%items%</#FFD45E> ítems vendidos por <#FFD45E>%money%</#FFD45E> <#A8A29E>(x%multiplier%) <#6B6457>· usos: <#F2EBDD>%uses%"
+  sellwand-breakdown: "<#6B6457>  base x%base% <#6B6457>(rango +%rank%, personal +%personal%, prestigio +%prestige%) × evento x%event% × varita x%wand%"
+  sellwand-actionbar: "<#FFD45E>+%money% <#6B6457>· <#F2EBDD>%items% ítems <#6B6457>· <#2ECC71>x%multiplier% <#6B6457>· <#A8A29E>usos %uses%"
+  sellwand-cooldown: "<#A8A29E>Espera un momento antes de volver a usar la sellwand."
+  sellwand-nothing: "<#A8A29E>Ese contenedor no tiene nada que vender."
+  sellwand-nothing-nearby: "<#A8A29E>No hay ítems vendibles en <#F2EBDD>%radius%</#F2EBDD> bloques a tu alrededor."
+  sellwand-nothing-inventory: "<#A8A29E>No llevas nada que se pueda vender."
+  sellwand-broken: "<#FFB020>Tu sellwand se ha agotado."
+  sellwand-bought: "<#2ECC71>Has comprado %wand% <#A8A29E>por %cost%."
+  sellwand-not-found: "<#FF5A5F>No existe la sellwand '%tier%'."
+  setting-toggled: "%setting% <#A8A29E>→ %state%"
+
+  # tokens / azada
+  tokens-balance: "<#A8A29E>Tienes <#2ECC71>%tokens% tokens</#2ECC71>."
+  tokens-received: "<#2ECC71>Has recibido <#FFD45E>%amount%</#FFD45E> tokens."
+  token-shop-bought: "<#2ECC71>Has canjeado %item% <#A8A29E>por <#2ECC71>%cost% tokens</#2ECC71>."
+  hoe-not-holding: "<#FF5A5F>Sostén tu Harvester Hoe en la mano principal."
+  hoe-not-owner: "<#FF5A5F>Esta azada pertenece a <#FFD45E>%owner%</#FFD45E>."
+  hoe-level-up: "<#2ECC71>✦ ¡Tu Harvester Hoe ha subido a nivel <#FFD45E>%level%</#FFD45E>!"
+  hoe-enchant-upgraded: "<#2ECC71>%enchant% <#2ECC71>mejorado a nivel <#FFD45E>%level%</#FFD45E> <#A8A29E>(%cost% tokens)"
+  hoe-enchant-max: "<#FFB020>%enchant% <#FFB020>ya está al máximo."
+  hoe-enchant-level: "<#FF5A5F>Tu azada necesita nivel <#FFD45E>%level%</#FFD45E> para este encantamiento."
+  hoe-enchant-disabled: "<#FF5A5F>Ese encantamiento está desactivado."
+  hoe-key-found: "<#FFD45E>✦ ¡Has encontrado una llave mientras cosechabas!"
+  hoe-prestige-level: "<#FF5A5F>Necesitas nivel <#FFD45E>%level%</#FFD45E> para hacer prestigio."
+  hoe-prestige-max: "<#FFB020>Tu azada ya tiene el prestigio máximo."
+  hoe-prestiged: "<#FFD45E>✦ <#2ECC71>%player%</#2ECC71> ha alcanzado el <gradient:#FFD45E:#2ECC71><b>Prestigio %prestige%</b></gradient> con su Harvester Hoe!"
+  hoe-actionbar: "<#2ECC71>+%crops% cultivos <#6B6457>· <#FFD45E>+%xp% XP <#6B6457>· <#1ABC9C>+%tokens% tokens <#6B6457>· <#FFB020>+$%money% <#6B6457>· <#A8A29E>Nv %level% (%percent%%)"
+
+  # admin
+  admin-given: "<#2ECC71>Entregado <#FFD45E>%amount%x</#FFD45E> %item% <#2ECC71>a <#FFD45E>%player%</#FFD45E>."
+  admin-given-self: "<#2ECC71>Recibido <#FFD45E>%amount%x</#FFD45E> desde el catálogo."
+  admin-tokens: "<#2ECC71>%player% ahora tiene <#2ECC71>%tokens% tokens</#2ECC71>."
+  admin-slots: "<#2ECC71>%player% ahora tiene <#FFD45E>%extra%</#FFD45E> slots extra."
+  admin-event-started: "<#2ECC71>Evento %event% <#2ECC71>iniciado durante <#FFD45E>%time%</#FFD45E> <#A8A29E>(x%multiplier%)."
+  admin-received: "<#2ECC71>Un administrador te ha entregado <#FFD45E>%amount%x</#FFD45E> %item%<#2ECC71>."
+  admin-owner-offline: "<#FF5A5F>El dueño de ese generador no está conectado."
+  admin-world-missing: "<#FF5A5F>El mundo <#FFD45E>%world%</#FFD45E> no está cargado."
+  admin-teleported: "<#2ECC71>Teletransportado al generador en <#F2EBDD>%world% %x% %y% %z%</#F2EBDD>."
+  admin-repaired: "<#2ECC71>Reparados <#FFD45E>%amount%</#FFD45E> generadores de %player%."
+  admin-cleared: "<#FFB020>Eliminados <#FFD45E>%amount%</#FFD45E> generadores de %player%."
+

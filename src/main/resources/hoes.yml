@@ -1,0 +1,209 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                     RadiantGens — hoes.yml                    ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Harvester Hoe: progreso guardado en el PDC del ítem (dueño, nivel, XP, cultivos, tokens, prestigio y
+# niveles de encantamientos). Shift + clic derecho con la azada o /hoe abre su menú de mejoras.
+
+item:
+  material: NETHERITE_HOE
+  custom-model-data: 0
+  unbreakable: true
+  glow: true
+  name: "<gradient:#FFD45E:#2ECC71><b>Harvester Hoe</b></gradient> <#A8A29E>[Nv. %level%]"
+  lore:
+    - "<#6B6457>Dueño: <#F2EBDD>%owner%"
+    - ""
+    - "<#FFD45E>Nivel <#F2EBDD>%level%<#6B6457>/%max_level% <#A8A29E>· <#2ECC71>Prestigio %prestige%"
+    - "%bar% <#A8A29E>%percent%%"
+    - "<#A8A29E>XP: <#F2EBDD>%xp%<#6B6457>/%xp_needed%"
+    - "<#A8A29E>Cultivos: <#F2EBDD>%harvested% <#6B6457>· <#A8A29E>Tokens: <#1ABC9C>%tokens%"
+    - ""
+    - "<#FFB020>Encantamientos:"
+    - "%enchants%"
+    - ""
+    - "<#6B6457>Shift + clic derecho para mejorar"
+  enchant-line: "  <#6B6457>• <#F2EBDD>%name% <#FFD45E>%level%<#6B6457>/%max%"
+  no-enchants: "  <#6B6457>Ninguno todavía"
+
+owner-only: true
+
+leveling:
+  max-level: 100
+  xp-base: 50
+  xp-growth: 1.08         # XP del nivel N = xp-base × xp-growth^(N-1)
+
+prestige:
+  max: 10
+  cost-tokens: 0
+  reset-enchants: false
+  token-bonus-per-prestige: 0.10
+  xp-bonus-per-prestige: 0.05
+  commands: []            # %player% %prestige%
+
+harvest:
+  replant: true
+  consume-seed: false
+  protect-immature: true  # con la azada no se rompen cultivos sin madurar
+  max-area-blocks: 121
+  sound: "block.crop.break:0.5:1.2"
+
+# Cultivos que la azada reconoce. xp y money por bloque; token-chance (0-1) para ganar "tokens".
+# Caña, bambú y cactus conservan su base; sandía y calabaza respetan el tallo.
+crops:
+  WHEAT: {xp: 1, money: 0, tokens: 1, token-chance: 0.02}
+  CARROTS: {xp: 1, money: 0, tokens: 1, token-chance: 0.02}
+  POTATOES: {xp: 1, money: 0, tokens: 1, token-chance: 0.02}
+  BEETROOTS: {xp: 1.5, money: 0, tokens: 1, token-chance: 0.025}
+  NETHER_WART: {xp: 2, money: 0, tokens: 1, token-chance: 0.03}
+  COCOA: {xp: 2, money: 0, tokens: 1, token-chance: 0.03}
+  SWEET_BERRY_BUSH: {xp: 1.5, money: 0, tokens: 1, token-chance: 0.025}
+  SUGAR_CANE: {xp: 1, money: 0, tokens: 1, token-chance: 0.015}
+  BAMBOO: {xp: 0.5, money: 0, tokens: 1, token-chance: 0.01}
+  CACTUS: {xp: 1, money: 0, tokens: 1, token-chance: 0.015}
+  MELON: {xp: 2, money: 0, tokens: 2, token-chance: 0.03}
+  PUMPKIN: {xp: 2, money: 0, tokens: 2, token-chance: 0.03}
+
+# Encantamientos mejorables con tokens. Coste del nivel N→N+1 = cost × cost-growth^N.
+enchants:
+  harvest_boost:
+    enabled: true
+    name: "<#FFD45E>Harvest Boost"
+    icon: GOLDEN_CARROT
+    max-level: 50
+    cost: 20
+    cost-growth: 1.09
+    required-level: 1
+    bonus-per-level: 0.05   # +5 % de drops por nivel
+    description:
+      - "<#A8A29E>Multiplica los cultivos obtenidos."
+  token_finder:
+    enabled: true
+    name: "<#1ABC9C>Token Finder"
+    icon: SUNFLOWER
+    max-level: 40
+    cost: 30
+    cost-growth: 1.1
+    required-level: 5
+    chance-per-level: 0.002
+    tokens: 1               # tokens extra por hallazgo
+    description:
+      - "<#A8A29E>Más probabilidad de encontrar tokens."
+  key_finder:
+    enabled: true
+    name: "<#FFB020>Key Finder"
+    icon: TRIPWIRE_HOOK
+    max-level: 20
+    cost: 75
+    cost-growth: 1.15
+    required-level: 15
+    chance-per-level: 0.0004
+    commands:
+      - "crate key give %player% farm 1"
+    description:
+      - "<#A8A29E>Probabilidad de encontrar llaves de crate."
+  area_harvester:
+    enabled: true
+    name: "<#2ECC71>Area Harvester"
+    icon: GRASS_BLOCK
+    max-level: 3
+    cost: 500
+    cost-growth: 3.0
+    required-level: 10
+    radius-per-level: 1     # nivel 1 = 3x3, 2 = 5x5, 3 = 7x7
+    description:
+      - "<#A8A29E>Cosecha un área alrededor del cultivo."
+      - "<#6B6457>Respeta WorldGuard y RadiantClaims."
+  haste:
+    enabled: true
+    name: "<#FFD45E>Haste"
+    icon: GOLDEN_PICKAXE
+    max-level: 3
+    cost: 150
+    cost-growth: 2.0
+    required-level: 3
+    description:
+      - "<#A8A29E>Prisa minera mientras sostienes la azada."
+  speed:
+    enabled: true
+    name: "<#1ABC9C>Speed"
+    icon: FEATHER
+    max-level: 2
+    cost: 200
+    cost-growth: 2.5
+    required-level: 3
+    description:
+      - "<#A8A29E>Velocidad mientras sostienes la azada."
+  auto_sell:
+    enabled: true
+    name: "<#2ECC71>Auto-Sell"
+    icon: GOLD_INGOT
+    max-level: 5
+    cost: 400
+    cost-growth: 1.8
+    required-level: 20
+    bonus-per-level: 0.05   # nivel 1 activa la venta; cada nivel extra +5 %
+    description:
+      - "<#A8A29E>Vende los cultivos al instante."
+
+# Tienda de tokens. Recompensas: slots:N · multiplier:0.05 · sellwand:<tier>:<usos> ·
+# generator:<tier>:<cantidad> · money:N · command:<comando con %player%>
+token-shop:
+  items:
+    slot:
+      name: "<#FFD45E>+1 Slot de Generador"
+      icon: CHEST
+      cost: 150
+      lore:
+        - "<#A8A29E>Aumenta tu límite de generadores."
+      rewards:
+        - "slots:1"
+    slots5:
+      name: "<#FFD45E>+5 Slots de Generador"
+      icon: ENDER_CHEST
+      cost: 650
+      glow: true
+      lore:
+        - "<#A8A29E>Pack de cinco slots."
+      rewards:
+        - "slots:5"
+    multiplier:
+      name: "<#2ECC71>+0.05 Multiplicador de Venta"
+      icon: EMERALD
+      cost: 400
+      lore:
+        - "<#A8A29E>Multiplicador personal permanente."
+      rewards:
+        - "multiplier:0.05"
+    sellwand:
+      name: "<#FFB020>Sellwand Básica"
+      icon: BLAZE_ROD
+      cost: 120
+      lore:
+        - "<#A8A29E>Una sellwand de 50 usos."
+      rewards:
+        - "sellwand:basic:50"
+    sellwand_infinite:
+      name: "<#1ABC9C>Sellwand Infinita"
+      icon: END_ROD
+      cost: 5000
+      glow: true
+      lore:
+        - "<#A8A29E>Usos infinitos y multiplicador x2."
+      rewards:
+        - "sellwand:infinite:-1"
+    generator:
+      name: "<#FFD45E>Generador de Oro"
+      icon: GOLD_ORE
+      cost: 900
+      lore:
+        - "<#A8A29E>Un generador de tier 11."
+      rewards:
+        - "generator:gold:1"
+    money:
+      name: "<#FFB020>Bolsa de Dinero"
+      icon: GOLD_NUGGET
+      cost: 50
+      lore:
+        - "<#A8A29E>Canjea tokens por $25.000."
+      rewards:
+        - "money:25000"
