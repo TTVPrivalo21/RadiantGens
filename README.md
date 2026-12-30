@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="radiantgens.png" width="320" alt="radiantgens logo">
+</p>
+
 # RadiantGens
 
 A modern tycoon generator core with upgradable harvester hoes for **Paper 1.21.4 – 26.x** (Java 21).
